@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🤖 AI赚钱情报 | 每日自动报告</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--green:#3fb950;--orange:#f0883e;--purple:#d2a8ff;--red:#ff7b72;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;max-width:900px;margin:0 auto;padding:40px 20px}
+
+/* 联盟横幅 */
+.aff-banner{background:linear-gradient(135deg,#1a1a2e,#16213e);border:1px solid var(--purple);border-radius:14px;padding:24px 28px;margin-bottom:36px;text-align:center;position:relative;overflow:hidden}
+.aff-banner::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(210,168,255,0.05) 0%,transparent 70%);pointer-events:none}
+.banner-tag{display:inline-block;background:linear-gradient(90deg,#d2a8ff,#58a6ff);color:#0d1117;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:3px 12px;border-radius:20px;text-transform:uppercase;margin-bottom:10px}
+.aff-banner h2{font-size:1.3em;font-weight:800;margin-bottom:6px;background:linear-gradient(90deg,#fff,#d2a8ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.aff-banner p{color:var(--muted);font-size:13px;margin-bottom:18px}
+.aff-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;text-align:left}
+.aff-card{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--text);display:block;transition:all .2s;position:relative}
+.aff-card:hover{border-color:var(--accent);transform:translateY(-2px);background:rgba(88,166,255,0.06)}
+.aff-brand{font-size:12px;font-weight:700;margin-bottom:4px}
+.aff-desc{font-size:12px;color:var(--muted);margin-bottom:6px}
+.aff-commission{font-size:11px;font-weight:700;color:var(--green);background:rgba(63,185,80,0.12);padding:2px 8px;border-radius:6px;display:inline-block}
+.aff-card.vercel .aff-brand{color:var(--accent)}
+.aff-card.ycloud .aff-brand{color:var(--purple)}
+.aff-card.jdcloud .aff-brand{color:#c4382a}
+.aff-star{position:absolute;top:10px;right:12px;font-size:10px;background:linear-gradient(90deg,#f0883e,#ff7b72);color:#fff;padding:1px 6px;border-radius:4px;font-weight:700}
+.aff-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.prod-grid{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.prod-link{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:6px;padding:6px 10px;text-decoration:none;color:var(--text);transition:all .15s}
+.prod-link:hover{border-color:var(--accent);background:rgba(88,166,255,0.08)}
+.prod-name{font-size:11px;font-weight:600}
+.prod-sub{font-size:10px;color:var(--muted)}
+.aff-card.tencent .aff-brand{color:#07c160}
+.aff-card.aliyun .aff-brand{color:#ff6a00}
+
+/* 头部 */
+.header{text-align:center;margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.badge{display:inline-block;background:linear-gradient(135deg,#238636,#2ea043);color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;padding:4px 12px;border-radius:20px;text-transform:uppercase;margin-bottom:16px}
+.header h1{font-size:2.4em;font-weight:800;background:linear-gradient(135deg,#58a6ff,#d2a8ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.header .meta{color:var(--muted);font-size:14px}
+.refresh-btn{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);color:var(--text);padding:10px 20px;border-radius:8px;cursor:pointer;font-size:14px;margin-top:16px;transition:all .2s;text-decoration:none}
+.refresh-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* 区块 */
+.section{margin-bottom:40px}
+.section-title{font-size:1.1em;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.section-title::before{content:'';display:inline-block;width:4px;height:18px;background:var(--accent);border-radius:2px}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;padding:10px 12px;background:var(--card);color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border)}
+td{padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#1c2128}
+.stars{color:var(--orange);font-weight:700;white-space:nowrap}
+.repo-link{color:var(--accent);text-decoration:none;font-weight:600}
+.repo-link:hover{text-decoration:underline}
+.lang{display:inline-block;background:#1f6feb33;color:var(--accent);font-size:11px;padding:2px 8px;border-radius:12px;font-weight:600}
+.desc{color:var(--muted);font-size:13px}
+
+/* 动态 */
+.news-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+.news-source{background:var(--border);color:var(--muted);font-size:11px;padding:3px 10px;border-radius:6px;white-space:nowrap;font-weight:600;flex-shrink:0;margin-top:2px}
+.news-body{flex:1}
+.news-title{font-weight:600;margin-bottom:4px}
+.money-signal{color:var(--green);font-size:13px;display:flex;align-items:center;gap:4px}
+
+/* 变现卡片 */
+.opp-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:14px;border-left:4px solid var(--accent);transition:all .2s}
+.opp-card:hover{border-left-color:var(--green);transform:translateX(4px)}
+.opp-type{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px;margin-bottom:8px}
+.opp-type.tool{background:#388bfd33;color:#58a6ff}
+.opp-type.content{background:#a371f733;color:var(--purple)}
+.opp-type.service{background:#3fb95033;color:var(--green)}
+.opp-type.info{background:#f0883e33;color:var(--orange)}
+.opp-title{font-size:1.05em;font-weight:700;margin-bottom:8px}
+.opp-rationale{color:var(--muted);font-size:13px;margin-bottom:10px}
+.opp-action{background:#0d1117;border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--green)}
+
+/* 总结 */
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+.summary-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;text-align:center}
+.summary-card .val{font-size:2em;font-weight:800}
+.summary-card .label{color:var(--muted);font-size:12px;margin-top:4px}
+.val.hot{color:var(--red)}
+.val.count{color:var(--green)}
+.val.priority{color:var(--purple)}
+
+/* 订阅 */
+.subscribe-box{background:linear-gradient(135deg,#161b22,#1c2128);border:1px solid var(--border);border-radius:14px;padding:28px;text-align:center;margin-top:16px}
+.subscribe-box h3{font-size:1.1em;margin-bottom:6px}
+.subscribe-box p{color:var(--muted);font-size:13px;margin-bottom:16px}
+.cta-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cta-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;transition:all .2s}
+.cta-btn.primary{background:linear-gradient(135deg,#238636,#2ea043);color:#fff}
+.cta-btn.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.cta-btn.secondary{background:var(--card);border:1px solid var(--border);color:var(--text)}
+.cta-btn.secondary:hover{border-color:var(--accent);color:var(--accent)}
+
+/* 页脚 */
+.footer{text-align:center;margin-top:60px;padding-top:24px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+.footer a{color:var(--accent);text-decoration:none}
+
+@media(max-width:600px){.summary-grid{grid-template-columns:1fr}.aff-grid{grid-template-columns:1fr}h1{font-size:1.6em}table{font-size:13px}}
+</style>
+</head>
+<body>
+
+<!-- ══ 联盟推荐 ══ -->
+
+<div class="aff-banner">
+  <div class="banner-tag">💸 推荐云服务（你的专属推广链接）</div>
+  <h2>通过下方链接购买 → 你获得优惠，我们获得奖励</h2>
+  <p>以下均为官方特惠产品，你付费金额不变，我们获得佣金（这是支持我们持续做免费报告的方式）</p>
+  <div class="aff-grid">
+    
+    <div class="aff-card tencent">
+      <div class="aff-card-top"><span class="aff-star">🔥 热门</span><span class="aff-commission">🎁 新客返佣最高 35%</span></div>
+      <div class="aff-brand">腾讯云</div>
+      <div class="aff-desc">云服务器、数据库、CDN · 企业级客户多</div>
+      <div class="prod-grid"><a class="prod-link" href="https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=8f884522f93b15645ab9f28f04ba3ae4&from=console" target="_blank" rel="noopener"><span class="prod-name">☁️ 云产品特惠</span><span class="prod-sub">云服务器、COS、CDN、短信等热卖中</span></a><a class="prod-link" href="https://cloud.tencent.com/act/cps/redirect?redirect=6544&cps_key=8f884522f93b15645ab9f28f04ba3ae4&from=console" target="_blank" rel="noopener"><span class="prod-name">💻 2核2G4M 服务器</span><span class="prod-sub">新客99元/年起</span></a><a class="prod-link" href="https://cloud.tencent.com/act/cps/redirect?redirect=5878&cps_key=8f884522f93b15645ab9f28f04ba3ae4&from=console" target="_blank" rel="noopener"><span class="prod-name">🚀 轻量应用服务器</span><span class="prod-sub">低至32元/月起</span></a></div>
+    </div>
+    <div class="aff-card aliyun">
+      <div class="aff-card-top"><span class="aff-star">⭐ 主力</span><span class="aff-commission">💰 云大使 CPS 返 23-31%</span></div>
+      <div class="aff-brand">阿里云</div>
+      <div class="aff-desc">ECS / OSS / 函数计算 · 新用户首购优惠大</div>
+      <div class="prod-grid"><a class="prod-link" href="https://www.aliyun.com/minisite/goods?source=5176.29345612&userCode=x2lecvse" target="_blank" rel="noopener"><span class="prod-name">🏷️ 云小站特惠</span><span class="prod-sub">分钟级部署OpenClaw</span></a><a class="prod-link" href="https://www.aliyun.com/product/ecs?source=5176.29345612&userCode=x2lecvse" target="_blank" rel="noopener"><span class="prod-name">☁️ 云服务器 ECS</span><span class="prod-sub">新用户首购优惠</span></a></div>
+    </div>
+  </div>
+  <div class="aff-note">
+    🔍 以上为腾讯云/阿里云官方推广链接，佣金由平台发放，价格对你不变。
+  </div>
+</div>
+
+<!-- ══ 报告头部 ══ -->
+<div class="header">
+  <div class="badge">🤖 每日自动生成</div>
+  <h1>AI赚钱情报</h1>
+  <div class="meta">📅 2026年04月03日 12:55 · 每周自动更新</div>
+  <a class="refresh-btn" href="javascript:location.reload()">🔄 刷新报告</a>
+</div>
+
+<!-- ══ GitHub 热门 ══ -->
+<div class="section">
+  <div class="section-title">一、GitHub 本周热门项目</div>
+  <table><thead><tr><th>⭐ Stars</th><th>项目</th><th>语言</th><th>简介</th></tr></thead><tbody><tr><td class="stars">451k ⭐</td><td><a class="repo-link" href="https://github.com/sindresorhus/awesome" target="_blank">sindresorhus/awesome</a></td><td>-</td><td class="desc">😎 Awesome lists about all kinds of interesting topics</td></tr>
+<tr><td class="stars">440k ⭐</td><td><a class="repo-link" href="https://github.com/freeCodeCamp/freeCodeCamp" target="_blank">freeCodeCamp/freeCodeCamp</a></td><td><span class=lang>TypeScript</span></td><td class="desc">freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming,</td></tr>
+<tr><td class="stars">384k ⭐</td><td><a class="repo-link" href="https://github.com/EbookFoundation/free-programming-books" target="_blank">EbookFoundation/free-programming-books</a></td><td><span class=lang>Python</span></td><td class="desc">:books: Freely available programming books</td></tr>
+<tr><td class="stars">352k ⭐</td><td><a class="repo-link" href="https://github.com/kamranahmedse/developer-roadmap" target="_blank">kamranahmedse/developer-roadmap</a></td><td><span class=lang>TypeScript</span></td><td class="desc">Interactive roadmaps, guides and other educational content to help developers gr</td></tr>
+<tr><td class="stars">346k ⭐</td><td><a class="repo-link" href="https://github.com/openclaw/openclaw" target="_blank">openclaw/openclaw</a></td><td><span class=lang>TypeScript</span></td><td class="desc">Your own personal AI assistant. Any OS. Any Platform. The lobster way. 🦞 </td></tr>
+<tr><td class="stars">290k ⭐</td><td><a class="repo-link" href="https://github.com/vinta/awesome-python" target="_blank">vinta/awesome-python</a></td><td><span class=lang>Python</span></td><td class="desc">An opinionated list of Python frameworks, libraries, tools, and resources</td></tr>
+<tr><td class="stars">283k ⭐</td><td><a class="repo-link" href="https://github.com/awesome-selfhosted/awesome-selfhosted" target="_blank">awesome-selfhosted/awesome-selfhosted</a></td><td>-</td><td class="desc">A list of Free Software network services and web applications which can be hoste</td></tr>
+<tr><td class="stars">244k ⭐</td><td><a class="repo-link" href="https://github.com/facebook/react" target="_blank">facebook/react</a></td><td><span class=lang>JavaScript</span></td><td class="desc">The library for web and native user interfaces.</td></tr>
+<tr><td class="stars">226k ⭐</td><td><a class="repo-link" href="https://github.com/torvalds/linux" target="_blank">torvalds/linux</a></td><td><span class=lang>C</span></td><td class="desc">Linux kernel source tree</td></tr>
+<tr><td class="stars">219k ⭐</td><td><a class="repo-link" href="https://github.com/TheAlgorithms/Python" target="_blank">TheAlgorithms/Python</a></td><td><span class=lang>Python</span></td><td class="desc">All Algorithms implemented in Python</td></tr></tbody></table>
+</div>
+
+<!-- ══ 行业动态 ══ -->
+<div class="section">
+  <div class="section-title">二、行业动态 · 变现信号</div>
+  <div class="news-item"><span class="news-source">TechCrunch</span><div class="news-body"><div class="news-title">AI Coding Tools Market Growing 35% YoY</div><div class="money-signal">💰 这个赛道还在高速增长</div></div></div>
+<div class="news-item"><span class="news-source">HackerNews</span><div class="news-body"><div class="news-title">OpenAI Releases New API with Lower Pricing</div><div class="money-signal">💰 API 降价 = 应用开发成本下降 = 利润空间上升</div></div></div>
+<div class="news-item"><span class="news-source">HN</span><div class="news-body"><div class="news-title">Cursor Raises $60M at $2.5B Valuation</div><div class="money-signal">💰 AI 编程工具赛道被资本持续看好</div></div></div>
+<div class="news-item"><span class="news-source">Twitter/X</span><div class="news-body"><div class="news-title">Manus AI Agent Goes Viral</div><div class="money-signal">💰 AI Agent 热度爆发，C端应用场景被验证</div></div></div>
+<div class="news-item"><span class="news-source">GitHub Blog</span><div class="news-body"><div class="news-title">GitHub Copilot Reaches 1M Paid Subscribers</div><div class="money-signal">💰 AI 编程是真实付费市场，$10/人/月，1M用户 = $100M ARR</div></div></div>
+</div>
+
+<!-- ══ 变现机会 ══ -->
+<div class="section">
+  <div class="section-title">三、今日变现机会</div>
+  <div class="opp-card"><span class="opp-type tool">工具型</span><div class="opp-title">• 基于 sindresorhus/awesome 的垂直解决方案</div><div class="opp-rationale">📊 GitHub 周冠军 sindresorhus/awesome 有 451,330 star，围绕它的周边工具/模板/服务有真实需求</div><div class="opp-action">⚡ 立刻行动: 搜索 Fiverr/Upwork 看有没有相关需求，或直接 Clone + 定制化</div></div>
+<div class="opp-card"><span class="opp-type content">内容型</span><div class="opp-title">• 围绕「sindresorhus/awesome」的教学内容</div><div class="opp-rationale">📊 热度高项目 = 教程/视频/博客的高搜索量话题</div><div class="opp-action">⚡ 立刻行动: 24小时内出教程，上传 B站/YouTube/GitHub，SEO 长尾流量</div></div>
+<div class="opp-card"><span class="opp-type content">内容型</span><div class="opp-title">• 围绕「freeCodeCamp/freeCodeCamp」的教学内容</div><div class="opp-rationale">📊 热度高项目 = 教程/视频/博客的高搜索量话题</div><div class="opp-action">⚡ 立刻行动: 24小时内出教程，上传 B站/YouTube/GitHub，SEO 长尾流量</div></div>
+<div class="opp-card"><span class="opp-type service">服务型</span><div class="opp-title">• AI Agent 开发外包服务</div><div class="opp-rationale">📊 Manus 等 AI Agent 爆火，企业需要定制化 Agent，但缺人</div><div class="opp-action">⚡ 立刻行动: 在 Upwork/电鸭社区挂「AI Agent 开发」服务，$50-200/小时</div></div>
+<div class="opp-card"><span class="opp-type info">信息差</span><div class="opp-title">• AI 赚钱情报 Newsletter</div><div class="opp-rationale">📊 GitHub Trending 能反映真实市场需求，大多数人不知道 = 套利空间</div><div class="opp-action">⚡ 立刻行动: 每日生成报告，在即刻/小红书/公众号发布，引流到付费社群</div></div>
+</div>
+
+<!-- ══ 总结 ══ -->
+<div class="section">
+  <div class="section-title">四、本日总结</div>
+  <div class="summary-grid">
+    <div class="summary-card"><div class="val hot">🔥 热门</div><div class="label">赛道热度</div></div>
+    <div class="summary-card"><div class="val count">5</div><div class="label">变现机会数</div></div>
+    <div class="summary-card"><div class="val priority">▶ TOP 1</div><div class="label">最高优先级</div></div>
+  </div>
+</div>
+
+<!-- ══ 订阅 & 联盟 CTA ══ -->
+<div class="section">
+  <div class="section-title">五、订阅 &amp; 加入我们</div>
+  <div class="subscribe-box">
+    <h3>📬 每天早上 9 点，自动推送赚钱情报</h3>
+    <p>GitHub Trending + 行业动态 + 变现机会，每日更新，完全免费</p>
+    <div class="cta-links">
+      <a class="cta-btn primary" href="https://cloud.tencent.com/act/partner/cps" target="_blank">🔥 腾讯云返佣 35%</a>
+      <a class="cta-btn secondary" href="https://dashi.aliyun.com/" target="_blank">💰 阿里云返佣 31%</a>
+      <a class="cta-btn secondary" href="https://vercel.com/?utm_source=ai-money-report" target="_blank">⚡ 用 Vercel 部署本报告</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 页脚 ══ -->
+<div class="footer">
+  由 <strong>AI赚钱情报机器人</strong> 自动生成 · 数据来源：GitHub API<br>
+  赞助：<a href="https://cloud.tencent.com/act/partner/cps" target="_blank">腾讯云</a> ·
+  <a href="https://dashi.aliyun.com/" target="_blank">阿里云</a> ·
+  <a href="https://vercel.com/?utm_source=ai-money-report" target="_blank">Vercel</a> ·
+  <a href="https://www.ycloud.com/zh/affiliate-partner-program" target="_blank">YCloud</a>
+  <br><br>
+  <a href="#" onclick="window.print();return false;">🖨️ 打印 / 导出 PDF</a>
+</div>
+
+</body></html>
